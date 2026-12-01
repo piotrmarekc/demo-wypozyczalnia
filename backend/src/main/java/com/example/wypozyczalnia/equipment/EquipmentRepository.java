@@ -2,6 +2,7 @@ package com.example.wypozyczalnia.equipment;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -26,5 +27,14 @@ public interface EquipmentRepository extends JpaRepository<Equipment, Long> {
 			ORDER BY e.id
 			""")
 	List<EquipmentAvailability> findAllWithAvailability(@Param("from") LocalDate from, @Param("to") LocalDate to);
+
+	/**
+	 * Blokuje wiersz egzemplarza do końca transakcji. Równoczesne wypożyczenia tego samego
+	 * egzemplarza czekają w kolejce zamiast zakleszczać się na sprawdzaniu {@code loan_no_overlap}
+	 * (SQLState 40P01 → 500); następne w kolejce widzi zatwierdzone wypożyczenie i dostaje 23P01 → 409.
+	 * Ograniczenie w bazie pozostaje jedyną regułą konfliktu.
+	 */
+	@Query(nativeQuery = true, value = "SELECT id FROM equipment WHERE id = :id FOR UPDATE")
+	Optional<Long> lockById(@Param("id") Long id);
 
 }

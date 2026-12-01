@@ -80,7 +80,7 @@ Brak foundations w tym kamieniu milowym. Cel `quality` każe sekwencjonować je 
 - **PRD refs:** US-01, FR-001, FR-002, FR-003, FR-008
 - **Prerequisites:** —
 - **Parallel with:** —
-- **Blockers:** — (warunek zamknięcia, nie startu: S-01 nie przechodzi w `done`, dopóki test dwóch równoczesnych żądań i e2e z etapu jakości nie przejdą; zob. `context/changes/wypozyczenie-z-odmowa-konfliktu/change.md`)
+- **Blockers:** — (warunek zamknięcia, nie startu: S-01 nie przechodzi w `done`, dopóki test dwóch równoczesnych żądań i e2e z etapu jakości nie przejdą; zob. `context/changes/wypozyczenie-z-odmowa-konfliktu/change.md`). **Spełniony 2026-12-01 (etap 06):** test współbieżności na Testcontainers i 3 e2e Playwright zielone; `done` ustawi `/pmc-archive wypozyczenie-z-odmowa-konfliktu`.
 - **Unknowns:**
   - Skąd pochodzi startowa lista sprzętu i użytkowników, skoro dodawanie sprzętu (S-04) przychodzi później? — Owner: team. Block: no.
   - Czy „dostępność” na liście dotyczy dnia dzisiejszego, czy zakresu dat wybranego przez pracownika? — Owner: product owner. Block: no.

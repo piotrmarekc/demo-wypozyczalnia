@@ -42,7 +42,8 @@ public class LoanService {
 		if (userId == null || !users.existsById(userId)) {
 			throw badRequest("Wybierz użytkownika z listy (brak lub nieznany nagłówek X-User-Id).");
 		}
-		if (!equipment.existsById(equipmentId)) {
+		// Blokada wiersza szereguje równoczesne wypożyczenia tego egzemplarza (zob. lockById).
+		if (equipment.lockById(equipmentId).isEmpty()) {
 			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie znaleziono sprzętu o id " + equipmentId + ".");
 		}
 		if (startDate.isBefore(LocalDate.now(clock))) {
