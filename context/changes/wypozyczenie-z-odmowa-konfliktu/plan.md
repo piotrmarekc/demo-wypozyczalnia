@@ -302,8 +302,8 @@ Pierwsze migracje w projekcie (V1, V2). `btree_gist` jest rozszerzeniem „trust
 
 #### Automated
 
-- [x] 2.1 Testy API przechodzą: `cd backend && ./mvnw test -Dtest='LoanApiTests,EquipmentApiTests'`
-- [x] 2.2 Cały zestaw testów backendu przechodzi: `cd backend && ./mvnw test`
+- [x] 2.1 Testy API przechodzą: `cd backend && ./mvnw test -Dtest='LoanApiTests,EquipmentApiTests'` — df38485
+- [x] 2.2 Cały zestaw testów backendu przechodzi: `cd backend && ./mvnw test` — df38485
 
 #### Manual
 
@@ -313,8 +313,8 @@ Pierwsze migracje w projekcie (V1, V2). `btree_gist` jest rozszerzeniem „trust
 
 #### Automated
 
-- [ ] 3.1 Testy frontendu przechodzą: `cd frontend && npx ng test --watch=false`
-- [ ] 3.2 Build frontendu przechodzi: `cd frontend && npm run build`
+- [x] 3.1 Testy frontendu przechodzą: `cd frontend && npx ng test --watch=false`
+- [x] 3.2 Build frontendu przechodzi: `cd frontend && npm run build`
 
 #### Manual
 

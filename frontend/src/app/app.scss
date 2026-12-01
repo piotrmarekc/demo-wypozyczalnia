@@ -1,0 +1,51 @@
+main {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+.message {
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+
+  &.success {
+    background: #e6f4ea;
+    color: #1e6b34;
+  }
+
+  &.error {
+    background: #fdecea;
+    color: #a12a1f;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.5rem;
+    border-bottom: 1px solid #ddd;
+  }
+}
+
+.busy {
+  color: #a12a1f;
+}
