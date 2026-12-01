@@ -22,6 +22,8 @@ Ten plik to "głos klienta" dla agentów budujących demo. Gdy skill zadaje pyta
 - **Sukces MVP:** zero podwójnych wypożyczeń w miesiącu pilota; admin w 10 sekund widzi listę przeterminowanych.
 - **Stack (twarde ograniczenie zespołu):** Java 21 + Spring Boot (Maven, mvnw), PostgreSQL 16, frontend Angular. Migracje Flyway. Testy integracyjne na Testcontainers. E2E Playwright.
 - **Wdrożenie:** lokalnie / docker compose na potrzeby demo; infrastruktura produkcyjna poza zakresem tego demo.
+- **Uzupełnienia (luki wykryte w przebiegu 1):** nazwa projektu `wypozyczalnia`; MVP w 3 tygodnie; brak twardego deadline'u; zespół mały (2–3 dev); CI: GitHub Actions; scalanie: ręczne; brak listy technologii do unikania; sukces drugorzędny: admin nie prowadzi już Excela.
+- **Pierwszy slice (North Star):** pracownik widzi listę sprzętu i wypożycza egzemplarz na termin; konflikt terminów kończy się odmową 409 widoczną w UI. Zwrot, widok przeterminowanych i dodawanie sprzętu przez admina to kolejne slice'y.
 - **Soft-gate / potwierdzenia:** jeśli skill pyta "czy kontynuować / zatwierdzasz?" → TAK. Kolizja pliku → nadpisz (repo demo jest świeże).
 
 ## Wskazówki techniczne (do etapu architektury i planu)
