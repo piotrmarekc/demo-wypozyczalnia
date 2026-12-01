@@ -75,7 +75,13 @@ export class App {
           this.success.set(`Wypożyczono: ${item.name}`);
           this.loadEquipment();
         },
-        error: (e) => this.error.set(errorDetail(e)),
+        error: (e) => {
+          // Konflikt oznacza, że lista jest nieaktualna: odśwież ją, a komunikat ustaw po tym.
+          if (e instanceof HttpErrorResponse && e.status === 409) {
+            this.loadEquipment();
+          }
+          this.error.set(errorDetail(e));
+        },
       });
   }
 

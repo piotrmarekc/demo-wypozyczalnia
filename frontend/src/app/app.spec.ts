@@ -61,8 +61,14 @@ describe('App', () => {
     expect(req.request.headers.get('X-User-Id')).toBe('2');
     expect(req.request.body.equipmentId).toBe(1);
     req.flush({ status: 409, detail: CONFLICT_DETAIL }, { status: 409, statusText: 'Conflict' });
+
+    // Po odmowie lista dostępności jest pobierana ponownie, a komunikat zostaje.
+    http
+      .expectOne((r) => r.url === '/api/equipment')
+      .flush([{ ...EQUIPMENT[0], available: false }, EQUIPMENT[1]]);
     await fixture.whenStable();
 
     expect(el.querySelector('[role=alert]')?.textContent).toContain(CONFLICT_DETAIL);
+    expect(el.querySelector('tbody tr')?.textContent).toContain('Zajęty w tym terminie');
   });
 });
