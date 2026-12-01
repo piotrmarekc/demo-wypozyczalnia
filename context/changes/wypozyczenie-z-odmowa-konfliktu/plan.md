@@ -291,8 +291,8 @@ Pierwsze migracje w projekcie (V1, V2). `btree_gist` jest rozszerzeniem „trust
 
 #### Automated
 
-- [x] 1.1 Test schematu przechodzi: `cd backend && ./mvnw test -Dtest=SchemaMigrationTests`
-- [x] 1.2 Cały zestaw testów backendu przechodzi: `cd backend && ./mvnw test`
+- [x] 1.1 Test schematu przechodzi: `cd backend && ./mvnw test -Dtest=SchemaMigrationTests` — 7b2266f
+- [x] 1.2 Cały zestaw testów backendu przechodzi: `cd backend && ./mvnw test` — 7b2266f
 
 #### Manual
 
@@ -302,8 +302,8 @@ Pierwsze migracje w projekcie (V1, V2). `btree_gist` jest rozszerzeniem „trust
 
 #### Automated
 
-- [ ] 2.1 Testy API przechodzą: `cd backend && ./mvnw test -Dtest='LoanApiTests,EquipmentApiTests'`
-- [ ] 2.2 Cały zestaw testów backendu przechodzi: `cd backend && ./mvnw test`
+- [x] 2.1 Testy API przechodzą: `cd backend && ./mvnw test -Dtest='LoanApiTests,EquipmentApiTests'`
+- [x] 2.2 Cały zestaw testów backendu przechodzi: `cd backend && ./mvnw test`
 
 #### Manual
 
