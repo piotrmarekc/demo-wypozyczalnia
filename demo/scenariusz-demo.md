@@ -99,7 +99,8 @@ Prezentacja: `C:\Claude\PMC skills\Demo-wypozyczalnia-PMC-budowa-krok-po-kroku.p
 - **Czas:** 1.5 min (start 7:00, koniec 8:30)
 - **Komenda:** `/pmc-plan-review wypozyczenie-z-odmowa-konfliktu`
 - **Co pokazać:** Werdykt i ustalenia F1 oraz F5 w plan-review.md.
-- **Omówienie:** Przegląd planu łapie problemy, zanim powstanie kod. F1: po implementacji /pmc-archive zamknąłby S-01 jako done bez dowodu głównego kryterium sukcesu, więc warunek zamknięcia trafił do change.md i roadmapy. F2: jednodniowe wypożyczenie od 10.12 do 10.12 dawało 400, więc pola w UI dostały etykiety. F5: kolumna created_at bez konsumenta to scope creep w miniaturze. Uczciwie: plan i przegląd pisał ten sam agent, a F1 i usunięcie kolumny role podsunął wcześniej doradca, więc to nie jest niezależne potwierdzenie.
+- **Omówienie:** Przegląd planu łapie problemy, zanim powstanie kod. F1: po implementacji /pmc-archive zamknąłby S-01 jako done bez dowodu głównego kryterium sukcesu, więc warunek zamknięcia trafił do change.md i roadmapy. F2: jednodniowe wypożyczenie od 10.12 do 10.12 dawało 400, więc pola w UI dostały etykiety. F5: kolumna created_at bez konsumenta to scope creep w miniaturze.
+- **Uwaga:** Uczciwie: plan i przegląd pisał ten sam agent, a F1 i usunięcie kolumny role podsunął wcześniej doradca, więc to nie jest niezależne potwierdzenie.
 - **Zrzut:** `demo/screenshots/04-plan-review-werdykt.png`
 - **Punkt awaryjny:** `git checkout 04-plan`
 
@@ -108,7 +109,8 @@ Prezentacja: `C:\Claude\PMC skills\Demo-wypozyczalnia-PMC-budowa-krok-po-kroku.p
 - **Czas:** 1.5 min (start 8:30, koniec 10:00)
 - **Komenda:** `/pmc-implement wypozyczenie-z-odmowa-konfliktu phase 1`
 - **Co pokazać:** Migracja V1 z EXCLUDE USING gist i plan.md z 12 wierszami [x] i SHA.
-- **Omówienie:** /pmc-implement czyta sekcję Progress: pierwszy niezaznaczony krok to następny krok. Trzy fazy, trzy commity (7b2266f, df38485, 1a2de4b), bramki 7/7, 14/14, 22/22 i 2/2. Break-check: agent odwrócił predykat ograniczenia na IS NOT NULL i zamienił 409 na 400, testy zczerwieniały, pliki wróciły przez git checkout. Odmowa przychodzi z bazy już od fazy 1; serwis tylko tłumaczy SQLState 23P01 na 409. Pełny etap na żywo to ok. 22 do 27 min, więc fazy 2 i 3 pokazujemy z tagu.
+- **Omówienie:** /pmc-implement czyta sekcję Progress: pierwszy niezaznaczony krok to następny krok. Trzy fazy, trzy commity (7b2266f, df38485, 1a2de4b), bramki 7/7, 14/14, 22/22 i 2/2. Break-check: agent odwrócił predykat ograniczenia na IS NOT NULL i zamienił 409 na 400, testy zczerwieniały, pliki wróciły przez git checkout. Odmowa przychodzi z bazy już od fazy 1; serwis tylko tłumaczy SQLState 23P01 na 409.
+- **Uwaga:** Pełny etap na żywo to ok. 22 do 27 min, więc fazy 2 i 3 pokazujemy z tagu.
 - **Zrzut:** `demo/screenshots/05-migracja-v1-exclude.png`
 - **Punkt awaryjny:** `git checkout 05-impl`
 
@@ -135,7 +137,8 @@ Prezentacja: `C:\Claude\PMC skills\Demo-wypozyczalnia-PMC-budowa-krok-po-kroku.p
 - **Czas:** 2 min (start 12:00, koniec 14:00)
 - **Komenda:** `/pmc-tdd → ./mvnw -q test -Dtest=ConcurrentLoanTests`
 - **Co pokazać:** ConcurrentLoanTests na żywo w wariancie A (migracja testowa V3 usuwa loan_no_overlap), wynik {201=10}.
-- **Omówienie:** Problem wyroczni: test sekwencyjny, którego oczekiwanie pasuje do kodu, potwierdza błąd. W wariancie B wszystkie testy API są zielone, a do bazy trafia 10 wypożyczeń tego samego sprzętu; widzą to tylko test schematu i test współbieżności, a wyrocznią jest PRD: „co najwyżej jedno”. Wariant C to bonus: na niezmienionym kodzie z 05-impl wynik {500=9, 201=1}, bo PostgreSQL wykrywał zakleszczenia; nie złapał tego przegląd planu, break-checki ani przegląd implementacji. Pierwsza poprawka (ponawianie) była niestabilna w 2 z 6 przebiegów, blokada SELECT ... FOR UPDATE dała 8/8. Uczciwie: /pmc-tdd odmówił, bo implementacja już istniała; to test charakteryzujący z wymuszonym czerwonym.
+- **Omówienie:** Problem wyroczni: test sekwencyjny, którego oczekiwanie pasuje do kodu, potwierdza błąd. W wariancie B wszystkie testy API są zielone, a do bazy trafia 10 wypożyczeń tego samego sprzętu; widzą to tylko test schematu i test współbieżności, a wyrocznią jest PRD: „co najwyżej jedno”. Wariant C to bonus: na niezmienionym kodzie z 05-impl wynik {500=9, 201=1}, bo PostgreSQL wykrywał zakleszczenia; nie złapał tego przegląd planu, break-checki ani przegląd implementacji. Pierwsza poprawka (ponawianie) była niestabilna w 2 z 6 przebiegów, blokada wiersza SELECT FOR UPDATE dała 8/8.
+- **Uwaga:** Uczciwie: /pmc-tdd odmówił, bo implementacja już istniała; to test charakteryzujący z wymuszonym czerwonym.
 - **Zrzut:** brak (slajd z tabelą lub tekstem)
 - **Punkt awaryjny:** `git checkout 06-tests`
 
@@ -153,7 +156,8 @@ Prezentacja: `C:\Claude\PMC skills\Demo-wypozyczalnia-PMC-budowa-krok-po-kroku.p
 - **Czas:** 2 min (start 15:00, koniec 17:00)
 - **Komenda:** `.\start-demo.ps1`, `.\reset-demo.ps1`, `.\stop-demo.ps1`
 - **Co pokazać:** Działająca aplikacja: wypożyczenie, odmowa 409, termin stykający się.
-- **Omówienie:** Jedna komenda, jeden port: Spring Boot serwuje zbudowany frontend i API pod http://localhost:8080. Pełna forma komend: powershell -ExecutionPolicy Bypass -File .\start-demo.ps1 (tak samo reset-demo.ps1 i stop-demo.ps1). Mocniejsza wersja kroku 2: otwórz okno Jana z terminem J+1..J+4, zanim Anna kliknie; Jan widzi „Dostępny” i i tak dostaje odmowę, bo wymusza ją ograniczenie w bazie. Pierwszy start trwa 1 do 2 min (build), kolejne ok. 20 s, więc uruchom przed prezentacją i zrób reset. Zrzut pochodzi z etapu 05 (projektor), scenariusz używa laptopa Dell #1.
+- **Omówienie:** Jedna komenda, jeden port: Spring Boot serwuje zbudowany frontend i API pod http://localhost:8080. Pełna forma komend: powershell -ExecutionPolicy Bypass -File .\start-demo.ps1 (tak samo reset-demo.ps1 i stop-demo.ps1). Mocniejsza wersja kroku 2: otwórz okno Jana z terminem J+1..J+4, zanim Anna kliknie; Jan widzi „Dostępny” i i tak dostaje odmowę, bo wymusza ją ograniczenie w bazie. Pierwszy start trwa 1 do 2 min (build), kolejne ok. 20 s, więc uruchom przed prezentacją i zrób reset.
+- **Uwaga:** Zrzut pochodzi z etapu 05 (projektor), scenariusz używa laptopa Dell #1.
 - **Zrzut:** `demo/screenshots/05-konflikt-409.png`
 - **Punkt awaryjny:** `git checkout master` (skrypty są w abf8678, bez tagu); gdy przeglądarka zawiedzie: funkcja Wypozycz z README (201, 409, 201)
 
@@ -171,7 +175,7 @@ Prezentacja: `C:\Claude\PMC skills\Demo-wypozyczalnia-PMC-budowa-krok-po-kroku.p
 - **Czas:** 0.5 min (start 18:00, koniec 18:30)
 - **Komenda:** (brak, slajd przeglądowy)
 - **Co pokazać:** Tabela etap → minuty i suma.
-- **Omówienie:** Pełne uruchomienie wszystkich skilli na żywo zajęłoby wg logów ok. 75 do 95 min, dlatego każdy etap ma tag, a na żywo pokazujemy tylko wybrane komendy i wyniki. Każdy log etapu ma listę „Niezależna weryfikacja” do samodzielnego sprawdzenia.
+- **Omówienie:** Uruchomienie wszystkich skilli na żywo zajęłoby ok. 75 do 95 min (suma szacunków z logów, etap 06 w wersji skróconej), dlatego każdy etap ma tag, a na żywo pokazujemy tylko wybrane komendy i wyniki. Każdy log etapu ma listę „Niezależna weryfikacja” do samodzielnego sprawdzenia.
 - **Zrzut:** brak (slajd z tabelą lub tekstem)
 - **Punkt awaryjny:** brak (slajd bez demo)
 
@@ -213,4 +217,4 @@ Troubleshooting: zajęty port 8080 → `netstat -ano | findstr :8080`; stary fro
 | Wnioski i podsumowanie | 1.5 |
 | **Suma** | **18.5** |
 
-Pełne uruchomienie wszystkich skilli na żywo zajęłoby według logów ok. 75 do 95 min (01: 15 do 25, 02: 12, 03: 5 do 7, 04: 11 do 14, 05: 22 do 27, 06: ok. 10 w wersji skróconej). Dlatego każdy etap ma tag, a na prezentacji pokazujemy wyniki.
+Uruchomienie wszystkich skilli na żywo zajęłoby ok. 75 do 95 min, licząc sumę szacunków z logów (01: 15 do 25, 02: 12, 03: 5 do 7, 04: 11 do 14, 05: 22 do 27, 06: ok. 10 w wersji skróconej). Dlatego każdy etap ma tag, a na prezentacji pokazujemy wyniki.
