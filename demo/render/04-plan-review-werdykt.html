@@ -1,0 +1,56 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>04-plan-review-werdykt</title>
+<style>
+:root{--bg:#0d1117;--win:#161b22;--bar:#21262d;--fg:#e6edf3;--dim:#7d8590;--h:#79c0ff;--code:#ffa657;--str:#a5d6ff;--quote:#7ee787;--key:#d2a8ff;--kw:#ff7b72;--mark:rgba(187,128,9,.22)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);width:1600px;padding:28px;font-family:"Cascadia Mono","Cascadia Code",Consolas,"DejaVu Sans Mono",monospace;font-size:20px;line-height:1.45;color:var(--fg)}
+#shot{display:flex;flex-direction:column;gap:22px}
+.window{background:var(--win);border:1px solid #30363d;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+header{display:flex;align-items:center;gap:18px;background:var(--bar);padding:12px 18px;border-bottom:1px solid #30363d}
+.dots i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;background:#ff5f56}
+.dots i:nth-child(2){background:#ffbd2e}.dots i:nth-child(3){background:#27c93f}
+.file{font-weight:600;color:var(--fg)}
+.tag{margin-left:auto;color:#0d1117;background:#7ee787;border-radius:6px;padding:2px 12px;font-weight:700;font-size:18px}
+.note{padding:8px 22px;color:var(--dim);font-size:18px;border-bottom:1px solid #30363d;font-style:italic}
+.body{display:grid;grid-template-columns:4.2ch 1fr;column-gap:20px;padding:16px 22px 18px 10px}
+.ln{color:#484f58;text-align:right;user-select:none}
+.tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.gap{color:#484f58}
+.mark{background:var(--mark)}
+.ln.mark{color:#e3b341}
+.h{color:var(--h);font-weight:700}.dim{color:var(--dim)}.code{color:var(--code)}.str{color:var(--str)}
+.quote{color:var(--quote)}.key{color:var(--key)}b{color:#fff}
+.kw{color:var(--kw);font-weight:600}.type{color:var(--key)}.cmt{color:#8b949e;font-style:italic}
+.info{color:#58a6ff}.ok{color:#7ee787}.okb{color:#0d1117;background:#7ee787;font-weight:700;padding:0 6px;border-radius:4px}
+.prompt{color:#7ee787;font-weight:700}.warn{color:#e3b341}
+</style></head><body><div id="shot">
+<section class="window">
+  <header><span class="dots"><i></i><i></i><i></i></span><span class="file">context/changes/wypozyczenie-z-odmowa-konfliktu/reviews/plan-review.md</span><span class="tag">04-plan</span></header>
+  
+  <div class="body"><div class="ln">2</div><div class="tx"><span class="h"># Plan Review: Wypożyczenie z odmową konfliktu (S-01)</span></div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln mark">7</div><div class="tx mark"><span class="dim">- </span><b>**Verdict**</b>: REVISE → SOUND po triage</div>
+<div class="ln">8</div><div class="tx"><span class="dim">- </span><b>**Findings**</b>: 0 critical, 3 warnings, 2 observations</div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln">12</div><div class="tx"><span class="dim">|</span> Dimension <span class="dim">|</span> Verdict <span class="dim">|</span></div>
+<div class="ln">13</div><div class="tx"><span class="dim">|</span>-----------<span class="dim">|</span>---------<span class="dim">|</span></div>
+<div class="ln">14</div><div class="tx"><span class="dim">|</span> End-State Alignment <span class="dim">|</span> PASS <span class="dim">|</span></div>
+<div class="ln">15</div><div class="tx"><span class="dim">|</span> Lean Execution <span class="dim">|</span> WARNING <span class="dim">|</span></div>
+<div class="ln">16</div><div class="tx"><span class="dim">|</span> Architectural Fitness <span class="dim">|</span> WARNING <span class="dim">|</span></div>
+<div class="ln">17</div><div class="tx"><span class="dim">|</span> Blind Spots <span class="dim">|</span> WARNING <span class="dim">|</span></div>
+<div class="ln">18</div><div class="tx"><span class="dim">|</span> Plan Completeness <span class="dim">|</span> WARNING <span class="dim">|</span></div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln">25</div><div class="tx"><span class="h">### F1 — Odłożony dowód współbieżności nie ma kotwicy poza planem</span></div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln">27</div><div class="tx"><span class="dim">- </span><b>**Severity**</b>: ⚠️ WARNING</div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln mark">42</div><div class="tx mark"><span class="dim">- </span><b>**Decision**</b>: FIXED (Fix A)</div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln">78</div><div class="tx"><span class="h">### F5 — Kolumna `created_at` bez konsumenta w S-01</span></div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln">80</div><div class="tx"><span class="dim">- </span><b>**Severity**</b>: 💡 OBSERVATION</div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln mark">84</div><div class="tx mark"><span class="dim">- </span><b>**Detail**</b>: Żadne kryterium S-01–S-04 nie czyta <span class="code">`created_at`</span>; to dodatek <span class="str">„skoro już tu jesteśmy”</span>. W odróżnieniu od <span class="code">`returned_at`</span> (część predykatu ograniczenia) nie ma uzasadnienia w tym change.</div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln mark">86</div><div class="tx mark"><span class="dim">- </span><b>**Decision**</b>: FIXED</div></div>
+</section>
+</div></body></html>

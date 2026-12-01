@@ -1,0 +1,60 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>05-migracja-v1-exclude</title>
+<style>
+:root{--bg:#0d1117;--win:#161b22;--bar:#21262d;--fg:#e6edf3;--dim:#7d8590;--h:#79c0ff;--code:#ffa657;--str:#a5d6ff;--quote:#7ee787;--key:#d2a8ff;--kw:#ff7b72;--mark:rgba(187,128,9,.22)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);width:1600px;padding:28px;font-family:"Cascadia Mono","Cascadia Code",Consolas,"DejaVu Sans Mono",monospace;font-size:20px;line-height:1.45;color:var(--fg)}
+#shot{display:flex;flex-direction:column;gap:22px}
+.window{background:var(--win);border:1px solid #30363d;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+header{display:flex;align-items:center;gap:18px;background:var(--bar);padding:12px 18px;border-bottom:1px solid #30363d}
+.dots i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;background:#ff5f56}
+.dots i:nth-child(2){background:#ffbd2e}.dots i:nth-child(3){background:#27c93f}
+.file{font-weight:600;color:var(--fg)}
+.tag{margin-left:auto;color:#0d1117;background:#7ee787;border-radius:6px;padding:2px 12px;font-weight:700;font-size:18px}
+.note{padding:8px 22px;color:var(--dim);font-size:18px;border-bottom:1px solid #30363d;font-style:italic}
+.body{display:grid;grid-template-columns:4.2ch 1fr;column-gap:20px;padding:16px 22px 18px 10px}
+.ln{color:#484f58;text-align:right;user-select:none}
+.tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.gap{color:#484f58}
+.mark{background:var(--mark)}
+.ln.mark{color:#e3b341}
+.h{color:var(--h);font-weight:700}.dim{color:var(--dim)}.code{color:var(--code)}.str{color:var(--str)}
+.quote{color:var(--quote)}.key{color:var(--key)}b{color:#fff}
+.kw{color:var(--kw);font-weight:600}.type{color:var(--key)}.cmt{color:#8b949e;font-style:italic}
+.info{color:#58a6ff}.ok{color:#7ee787}.okb{color:#0d1117;background:#7ee787;font-weight:700;padding:0 6px;border-radius:4px}
+.prompt{color:#7ee787;font-weight:700}.warn{color:#e3b341}
+</style></head><body><div id="shot">
+<section class="window">
+  <header><span class="dots"><i></i><i></i><i></i></span><span class="file">backend/src/main/resources/db/migration/V1__schemat_wypozyczen.sql</span><span class="tag">05-impl</span></header>
+  
+  <div class="body"><div class="ln">1</div><div class="tx"><span class="cmt">-- Niezmiennik #1: ten sam egzemplarz nie może mieć dwóch aktywnych wypożyczeń</span></div>
+<div class="ln">2</div><div class="tx"><span class="cmt">-- o nakładających się terminach. Zakresy są półotwarte [start_date, end_date).</span></div>
+<div class="ln">3</div><div class="tx"><span class="kw">CREATE</span> <span class="kw">EXTENSION</span> <span class="kw">IF</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span> btree_gist;</div>
+<div class="ln">4</div><div class="tx"> </div>
+<div class="ln">5</div><div class="tx"><span class="cmt">-- "user" jest słowem zastrzeżonym w PostgreSQL.</span></div>
+<div class="ln">6</div><div class="tx"><span class="kw">CREATE</span> <span class="kw">TABLE</span> app_user (</div>
+<div class="ln">7</div><div class="tx">    id   <span class="type">bigserial</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</div>
+<div class="ln">8</div><div class="tx">    name <span class="type">text</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">UNIQUE</span></div>
+<div class="ln">9</div><div class="tx">);</div>
+<div class="ln">10</div><div class="tx"> </div>
+<div class="ln">11</div><div class="tx"><span class="kw">CREATE</span> <span class="kw">TABLE</span> equipment (</div>
+<div class="ln">12</div><div class="tx">    id       <span class="type">bigserial</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</div>
+<div class="ln">13</div><div class="tx">    name     <span class="type">text</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</div>
+<div class="ln">14</div><div class="tx">    category <span class="type">text</span> <span class="kw">NOT</span> <span class="kw">NULL</span></div>
+<div class="ln">15</div><div class="tx">);</div>
+<div class="ln">16</div><div class="tx"> </div>
+<div class="ln">17</div><div class="tx"><span class="kw">CREATE</span> <span class="kw">TABLE</span> loan (</div>
+<div class="ln">18</div><div class="tx">    id           <span class="type">bigserial</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</div>
+<div class="ln">19</div><div class="tx">    equipment_id <span class="type">bigint</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> equipment (id),</div>
+<div class="ln">20</div><div class="tx">    user_id      <span class="type">bigint</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> app_user (id),</div>
+<div class="ln">21</div><div class="tx">    start_date   <span class="type">date</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</div>
+<div class="ln">22</div><div class="tx">    end_date     <span class="type">date</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</div>
+<div class="ln">23</div><div class="tx">    returned_at  <span class="type">timestamptz</span> <span class="kw">NULL</span>,</div>
+<div class="ln">24</div><div class="tx">    <span class="kw">CONSTRAINT</span> loan_dates_order <span class="kw">CHECK</span> (end_date &gt; start_date),</div>
+<div class="ln">25</div><div class="tx">    <span class="kw">CONSTRAINT</span> loan_max_14_days <span class="kw">CHECK</span> (end_date - start_date &lt;= 14),</div>
+<div class="ln mark">26</div><div class="tx mark">    <span class="kw">CONSTRAINT</span> loan_no_overlap <span class="kw">EXCLUDE</span> <span class="kw">USING</span> <span class="type">gist</span> (</div>
+<div class="ln mark">27</div><div class="tx mark">        equipment_id <span class="kw">WITH</span> =,</div>
+<div class="ln mark">28</div><div class="tx mark">        <span class="type">daterange</span>(start_date, end_date, <span class="str">'[)'</span>) <span class="kw">WITH</span> &amp;&amp;</div>
+<div class="ln mark">29</div><div class="tx mark">    ) <span class="kw">WHERE</span> (returned_at <span class="kw">IS</span> <span class="kw">NULL</span>)</div>
+<div class="ln">30</div><div class="tx">);</div></div>
+</section>
+</div></body></html>

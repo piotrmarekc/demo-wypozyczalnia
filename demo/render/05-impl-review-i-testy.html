@@ -1,0 +1,60 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>05-impl-review-i-testy</title>
+<style>
+:root{--bg:#0d1117;--win:#161b22;--bar:#21262d;--fg:#e6edf3;--dim:#7d8590;--h:#79c0ff;--code:#ffa657;--str:#a5d6ff;--quote:#7ee787;--key:#d2a8ff;--kw:#ff7b72;--mark:rgba(187,128,9,.22)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);width:1600px;padding:28px;font-family:"Cascadia Mono","Cascadia Code",Consolas,"DejaVu Sans Mono",monospace;font-size:20px;line-height:1.45;color:var(--fg)}
+#shot{display:flex;flex-direction:column;gap:22px}
+.window{background:var(--win);border:1px solid #30363d;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+header{display:flex;align-items:center;gap:18px;background:var(--bar);padding:12px 18px;border-bottom:1px solid #30363d}
+.dots i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;background:#ff5f56}
+.dots i:nth-child(2){background:#ffbd2e}.dots i:nth-child(3){background:#27c93f}
+.file{font-weight:600;color:var(--fg)}
+.tag{margin-left:auto;color:#0d1117;background:#7ee787;border-radius:6px;padding:2px 12px;font-weight:700;font-size:18px}
+.note{padding:8px 22px;color:var(--dim);font-size:18px;border-bottom:1px solid #30363d;font-style:italic}
+.body{display:grid;grid-template-columns:4.2ch 1fr;column-gap:20px;padding:16px 22px 18px 10px}
+.ln{color:#484f58;text-align:right;user-select:none}
+.tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.gap{color:#484f58}
+.mark{background:var(--mark)}
+.ln.mark{color:#e3b341}
+.h{color:var(--h);font-weight:700}.dim{color:var(--dim)}.code{color:var(--code)}.str{color:var(--str)}
+.quote{color:var(--quote)}.key{color:var(--key)}b{color:#fff}
+.kw{color:var(--kw);font-weight:600}.type{color:var(--key)}.cmt{color:#8b949e;font-style:italic}
+.info{color:#58a6ff}.ok{color:#7ee787}.okb{color:#0d1117;background:#7ee787;font-weight:700;padding:0 6px;border-radius:4px}
+.prompt{color:#7ee787;font-weight:700}.warn{color:#e3b341}
+</style></head><body><div id="shot">
+<section class="window">
+  <header><span class="dots"><i></i><i></i><i></i></span><span class="file">context/changes/wypozyczenie-z-odmowa-konfliktu/reviews/impl-review.md</span><span class="tag">05-impl</span></header>
+  
+  <div class="body"><div class="ln">2</div><div class="tx"><span class="h"># Implementation Review: Wypożyczenie z odmową konfliktu (S-01)</span></div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln">7</div><div class="tx"><span class="dim">- </span><b>**Date**</b>: 2026-12-01</div>
+<div class="ln mark">8</div><div class="tx mark"><span class="dim">- </span><b>**Verdict**</b>: APPROVED</div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln">13</div><div class="tx"><span class="dim">|</span> Dimension <span class="dim">|</span> Verdict <span class="dim">|</span></div>
+<div class="ln">14</div><div class="tx"><span class="dim">|</span>-----------<span class="dim">|</span>---------<span class="dim">|</span></div>
+<div class="ln">15</div><div class="tx"><span class="dim">|</span> Plan Adherence <span class="dim">|</span> PASS <span class="dim">|</span></div>
+<div class="ln">16</div><div class="tx"><span class="dim">|</span> Scope Discipline <span class="dim">|</span> PASS <span class="dim">|</span></div>
+<div class="ln">17</div><div class="tx"><span class="dim">|</span> Safety &amp; Quality <span class="dim">|</span> WARNING <span class="dim">|</span></div>
+<div class="ln">18</div><div class="tx"><span class="dim">|</span> Architecture <span class="dim">|</span> PASS <span class="dim">|</span></div>
+<div class="ln">19</div><div class="tx"><span class="dim">|</span> Pattern Consistency <span class="dim">|</span> PASS <span class="dim">|</span></div>
+<div class="ln">20</div><div class="tx"><span class="dim">|</span> Success Criteria <span class="dim">|</span> WARNING <span class="dim">|</span></div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln">22</div><div class="tx">Dowody: <span class="code">`./mvnw verify`</span> zielone (22 testy: 7 schematu, 10 API wypożyczeń, 4 API sprzętu, 1 kontekst; Testcontainers, postgres:16-alpine), <span class="code">`npx ng test --watch=false`</span> 2/2, <span class="code">`npm run build`</span> zielone.</div></div>
+</section>
+<section class="window">
+  <header><span class="dots"><i></i><i></i><i></i></span><span class="file">./mvnw verify (backend/)</span><span class="tag">05-impl</span></header>
+  <div class="note">uruchomione na HEAD = 05-impl; wycięte podsumowanie surefire (+ jedna linia logu z testu konfliktu), nazwy klas skrócone</div>
+  <div class="body"><div class="ln"></div><div class="tx"><span class="prompt">$ cd backend &amp;&amp; ./mvnw verify</span></div>
+<div class="ln"></div><div class="tx"><span class="info">[INFO]</span>  T E S T S</div>
+<div class="ln"></div><div class="tx"><span class="info">[INFO]</span> Tests run: 4, <span class="ok">Failures: 0, Errors: 0</span>, Skipped: 0, Time elapsed: 9.921 s  ← EquipmentApiTests</div>
+<div class="ln"></div><div class="tx">  <span class="warn">WARN</span>  hibernate: ERROR: conflicting key value violates exclusion constraint "loan_no_overlap"</div>
+<div class="ln"></div><div class="tx"><span class="info">[INFO]</span> Tests run: 10, <span class="ok">Failures: 0, Errors: 0</span>, Skipped: 0, Time elapsed: 0.348 s  ← LoanApiTests</div>
+<div class="ln"></div><div class="tx"><span class="info">[INFO]</span> Tests run: 7, <span class="ok">Failures: 0, Errors: 0</span>, Skipped: 0, Time elapsed: 3.860 s  ← SchemaMigrationTests</div>
+<div class="ln"></div><div class="tx"><span class="info">[INFO]</span> Tests run: 1, <span class="ok">Failures: 0, Errors: 0</span>, Skipped: 0, Time elapsed: 0.007 s  ← WypozyczalniaApplicationTests</div>
+<div class="ln"></div><div class="tx"><span class="info">[INFO]</span> Results:</div>
+<div class="ln mark"></div><div class="tx mark"><span class="info">[INFO]</span> Tests run: 22, <span class="ok">Failures: 0, Errors: 0</span>, Skipped: 0</div>
+<div class="ln mark"></div><div class="tx mark"><span class="info">[INFO]</span> <span class="okb">BUILD SUCCESS</span></div>
+<div class="ln"></div><div class="tx"><span class="info">[INFO]</span> Total time:  20.269 s</div></div>
+</section>
+</div></body></html>

@@ -1,0 +1,42 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>02-tech-stack</title>
+<style>
+:root{--bg:#0d1117;--win:#161b22;--bar:#21262d;--fg:#e6edf3;--dim:#7d8590;--h:#79c0ff;--code:#ffa657;--str:#a5d6ff;--quote:#7ee787;--key:#d2a8ff;--kw:#ff7b72;--mark:rgba(187,128,9,.22)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);width:1600px;padding:28px;font-family:"Cascadia Mono","Cascadia Code",Consolas,"DejaVu Sans Mono",monospace;font-size:20px;line-height:1.45;color:var(--fg)}
+#shot{display:flex;flex-direction:column;gap:22px}
+.window{background:var(--win);border:1px solid #30363d;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+header{display:flex;align-items:center;gap:18px;background:var(--bar);padding:12px 18px;border-bottom:1px solid #30363d}
+.dots i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;background:#ff5f56}
+.dots i:nth-child(2){background:#ffbd2e}.dots i:nth-child(3){background:#27c93f}
+.file{font-weight:600;color:var(--fg)}
+.tag{margin-left:auto;color:#0d1117;background:#7ee787;border-radius:6px;padding:2px 12px;font-weight:700;font-size:18px}
+.note{padding:8px 22px;color:var(--dim);font-size:18px;border-bottom:1px solid #30363d;font-style:italic}
+.body{display:grid;grid-template-columns:4.2ch 1fr;column-gap:20px;padding:16px 22px 18px 10px}
+.ln{color:#484f58;text-align:right;user-select:none}
+.tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.gap{color:#484f58}
+.mark{background:var(--mark)}
+.ln.mark{color:#e3b341}
+.h{color:var(--h);font-weight:700}.dim{color:var(--dim)}.code{color:var(--code)}.str{color:var(--str)}
+.quote{color:var(--quote)}.key{color:var(--key)}b{color:#fff}
+.kw{color:var(--kw);font-weight:600}.type{color:var(--key)}.cmt{color:#8b949e;font-style:italic}
+.info{color:#58a6ff}.ok{color:#7ee787}.okb{color:#0d1117;background:#7ee787;font-weight:700;padding:0 6px;border-radius:4px}
+.prompt{color:#7ee787;font-weight:700}.warn{color:#e3b341}
+</style></head><body><div id="shot">
+<section class="window">
+  <header><span class="dots"><i></i><i></i><i></i></span><span class="file">context/foundation/tech-stack.md</span><span class="tag">02-stack</span></header>
+  <div class="note">fragment: frontmatter + akapit „Why this stack” przycięty do zdania o niezmienniku #1</div>
+  <div class="body"><div class="ln">1</div><div class="tx"><span class="dim">---</span></div>
+<div class="ln">2</div><div class="tx"><span class="key">starter_id</span>: spring</div>
+<div class="ln">3</div><div class="tx"><span class="key">package_manager</span>: maven</div>
+<div class="ln">4</div><div class="tx"><span class="key">project_name</span>: wypozyczalnia-sprzetu-firmowego</div>
+<div class="ln">5</div><div class="tx"><span class="key">hints</span>:</div>
+<div class="ln">6</div><div class="tx">  <span class="key">language_family</span>: java</div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln">11</div><div class="tx">  <span class="key">bootstrapper_confidence</span>: verified</div>
+<div class="ln">12</div><div class="tx">  <span class="key">path_taken</span>: custom</div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln">27</div><div class="tx"><span class="h">## Why this stack</span></div>
+<div class="ln mark">29</div><div class="tx mark">… O wyborze PostgreSQL przesądza niezmiennik #1 z PRD: brak nakładających się aktywnych wypożyczeń tego samego egzemplarza musi trzymać także przy dwóch równoczesnych żądaniach, a ograniczenie <span class="code">`EXCLUDE USING gist`</span> na półotwartym <span class="code">`daterange`</span> egzekwuje to w bazie, zanim serwis przetłumaczy naruszenie na HTTP 409. …</div></div>
+</section>
+</div></body></html>

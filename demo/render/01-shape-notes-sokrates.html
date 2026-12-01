@@ -1,0 +1,37 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>01-shape-notes-sokrates</title>
+<style>
+:root{--bg:#0d1117;--win:#161b22;--bar:#21262d;--fg:#e6edf3;--dim:#7d8590;--h:#79c0ff;--code:#ffa657;--str:#a5d6ff;--quote:#7ee787;--key:#d2a8ff;--kw:#ff7b72;--mark:rgba(187,128,9,.22)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);width:1600px;padding:28px;font-family:"Cascadia Mono","Cascadia Code",Consolas,"DejaVu Sans Mono",monospace;font-size:20px;line-height:1.45;color:var(--fg)}
+#shot{display:flex;flex-direction:column;gap:22px}
+.window{background:var(--win);border:1px solid #30363d;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+header{display:flex;align-items:center;gap:18px;background:var(--bar);padding:12px 18px;border-bottom:1px solid #30363d}
+.dots i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;background:#ff5f56}
+.dots i:nth-child(2){background:#ffbd2e}.dots i:nth-child(3){background:#27c93f}
+.file{font-weight:600;color:var(--fg)}
+.tag{margin-left:auto;color:#0d1117;background:#7ee787;border-radius:6px;padding:2px 12px;font-weight:700;font-size:18px}
+.note{padding:8px 22px;color:var(--dim);font-size:18px;border-bottom:1px solid #30363d;font-style:italic}
+.body{display:grid;grid-template-columns:4.2ch 1fr;column-gap:20px;padding:16px 22px 18px 10px}
+.ln{color:#484f58;text-align:right;user-select:none}
+.tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.gap{color:#484f58}
+.mark{background:var(--mark)}
+.ln.mark{color:#e3b341}
+.h{color:var(--h);font-weight:700}.dim{color:var(--dim)}.code{color:var(--code)}.str{color:var(--str)}
+.quote{color:var(--quote)}.key{color:var(--key)}b{color:#fff}
+.kw{color:var(--kw);font-weight:600}.type{color:var(--key)}.cmt{color:#8b949e;font-style:italic}
+.info{color:#58a6ff}.ok{color:#7ee787}.okb{color:#0d1117;background:#7ee787;font-weight:700;padding:0 6px;border-radius:4px}
+.prompt{color:#7ee787;font-weight:700}.warn{color:#e3b341}
+</style></head><body><div id="shot">
+<section class="window">
+  <header><span class="dots"><i></i><i></i><i></i></span><span class="file">context/foundation/shape-notes.md</span><span class="tag">01-prd</span></header>
+  
+  <div class="body"><div class="ln">126</div><div class="tx"><span class="h">### Wypożyczenia</span></div>
+<div class="ln">127</div><div class="tx"><span class="dim">- </span>FR-002: Pracownik can wypożyczyć egzemplarz sprzętu na zakres dat od–do z dokładnością do dnia. Priority: must-have</div>
+<div class="ln mark">128</div><div class="tx mark">  &gt; Socrates: Kontrargument rozważony: <span class="str">„dokładność do dnia nie obsłuży spotkania 2-godzinnego — projektor zablokowany na cały dzień”</span>. Rozstrzygnięcie: zostaje. Product owner: dokładność do dnia wystarczy; zakresy półotwarte [od, do) pozwalają oddać i wydać sprzęt tego samego dnia.</div>
+<div class="ln">129</div><div class="tx"><span class="dim">- </span>FR-003: Pracownik can otrzymać odmowę z czytelnym komunikatem, gdy wybrany termin nakłada się na aktywne wypożyczenie tego samego egzemplarza. Priority: must-have</div>
+<div class="ln mark">130</div><div class="tx mark">  &gt; Socrates: Kontrargument rozważony: <span class="str">„przy kilkudziesięciu wypożyczeniach dziennie równoczesne kliknięcia są rzadkie, obsługa współbieżności to przerost”</span>. Rozstrzygnięcie: zostaje, łącznie ze współbieżnością. Product owner: reguła musi trzymać także przy dwóch równoczesnych żądaniach; to dokładnie ten błąd, który dziś robi Excel.</div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln mark">45</div><div class="tx mark">Notatka ze skali (Sokrates, 100x): przy większej skali reguła się nie zmienia; rośnie tylko liczba równoczesnych prób zarezerwowania tego samego egzemplarza, więc odporność reguły na równoczesne żądania jest wymagana już w MVP.</div></div>
+</section>
+</div></body></html>

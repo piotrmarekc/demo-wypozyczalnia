@@ -1,0 +1,39 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>01-prd-reguly-biznesowe</title>
+<style>
+:root{--bg:#0d1117;--win:#161b22;--bar:#21262d;--fg:#e6edf3;--dim:#7d8590;--h:#79c0ff;--code:#ffa657;--str:#a5d6ff;--quote:#7ee787;--key:#d2a8ff;--kw:#ff7b72;--mark:rgba(187,128,9,.22)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);width:1600px;padding:28px;font-family:"Cascadia Mono","Cascadia Code",Consolas,"DejaVu Sans Mono",monospace;font-size:20px;line-height:1.45;color:var(--fg)}
+#shot{display:flex;flex-direction:column;gap:22px}
+.window{background:var(--win);border:1px solid #30363d;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+header{display:flex;align-items:center;gap:18px;background:var(--bar);padding:12px 18px;border-bottom:1px solid #30363d}
+.dots i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;background:#ff5f56}
+.dots i:nth-child(2){background:#ffbd2e}.dots i:nth-child(3){background:#27c93f}
+.file{font-weight:600;color:var(--fg)}
+.tag{margin-left:auto;color:#0d1117;background:#7ee787;border-radius:6px;padding:2px 12px;font-weight:700;font-size:18px}
+.note{padding:8px 22px;color:var(--dim);font-size:18px;border-bottom:1px solid #30363d;font-style:italic}
+.body{display:grid;grid-template-columns:4.2ch 1fr;column-gap:20px;padding:16px 22px 18px 10px}
+.ln{color:#484f58;text-align:right;user-select:none}
+.tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.gap{color:#484f58}
+.mark{background:var(--mark)}
+.ln.mark{color:#e3b341}
+.h{color:var(--h);font-weight:700}.dim{color:var(--dim)}.code{color:var(--code)}.str{color:var(--str)}
+.quote{color:var(--quote)}.key{color:var(--key)}b{color:#fff}
+.kw{color:var(--kw);font-weight:600}.type{color:var(--key)}.cmt{color:#8b949e;font-style:italic}
+.info{color:#58a6ff}.ok{color:#7ee787}.okb{color:#0d1117;background:#7ee787;font-weight:700;padding:0 6px;border-radius:4px}
+.prompt{color:#7ee787;font-weight:700}.warn{color:#e3b341}
+</style></head><body><div id="shot">
+<section class="window">
+  <header><span class="dots"><i></i><i></i><i></i></span><span class="file">context/foundation/prd.md</span><span class="tag">01-prd</span></header>
+  
+  <div class="body"><div class="ln">115</div><div class="tx"><span class="h">## Business Logic</span></div>
+<div class="ln">116</div><div class="tx"> </div>
+<div class="ln mark">117</div><div class="tx mark">Ten sam egzemplarz sprzętu nie może mieć dwóch aktywnych wypożyczeń o nakładających się terminach, gdzie terminy są zakresami półotwartymi [od, do).</div>
+<div class="ln">118</div><div class="tx"> </div>
+<div class="ln">119</div><div class="tx">Wejściem reguły jest egzemplarz sprzętu i zakres dat od–do wybrany przez pracownika. Wypożyczenie kończące się 10.12 i wypożyczenie zaczynające się 10.12 nie kolidują. Konflikt kończy się odmową z czytelnym komunikatem (HTTP 409 Conflict); reguła musi trzymać także wtedy, gdy dwa żądania przychodzą równocześnie. Wypożyczenie zwrócone przestaje być aktywne i nie blokuje terminu. Dodatkowe walidacje: data od &gt;= dziś (brak wypożyczeń w przeszłości), maksymalna długość wypożyczenia 14 dni.</div>
+<div class="ln">120</div><div class="tx"> </div>
+<div class="ln">121</div><div class="tx">Reguła #2: wypożyczenie jest <span class="str">„przeterminowane”</span>, gdy data do minęła, a sprzętu nie zwrócono. Status jest liczony z dat i faktu zwrotu, nie przechowywany ani ustawiany ręcznie. Administrator spotyka go w widoku przeterminowanych.</div>
+<div class="ln">122</div><div class="tx"> </div>
+<div class="ln">123</div><div class="tx">Zwrotu może dokonać pracownik, który wypożyczył, albo administrator.</div></div>
+</section>
+</div></body></html>
