@@ -296,7 +296,7 @@ Pierwsze migracje w projekcie (V1, V2). `btree_gist` jest rozszerzeniem „trust
 
 #### Manual
 
-- [ ] 1.3 `\d loan` na bazie z compose pokazuje `loan_no_overlap` jako `EXCLUDE USING gist`
+- [x] 1.3 `\d loan` na bazie z compose pokazuje `loan_no_overlap` jako `EXCLUDE USING gist`
 
 ### Phase 2: API: lista użytkowników, sprzęt z dostępnością, wypożyczenie z 409
 
@@ -307,18 +307,18 @@ Pierwsze migracje w projekcie (V1, V2). `btree_gist` jest rozszerzeniem „trust
 
 #### Manual
 
-- [ ] 2.3 Dwa kolejne `curl` POST /api/loans zwracają 201, potem 409 z polskim `detail`
+- [x] 2.3 Dwa kolejne `curl` POST /api/loans zwracają 201, potem 409 z polskim `detail`
 
 ### Phase 3: Frontend Angular: wybór użytkownika, lista sprzętu, wypożyczenie i komunikat konfliktu
 
 #### Automated
 
-- [x] 3.1 Testy frontendu przechodzą: `cd frontend && npx ng test --watch=false`
-- [x] 3.2 Build frontendu przechodzi: `cd frontend && npm run build`
+- [x] 3.1 Testy frontendu przechodzą: `cd frontend && npx ng test --watch=false` — 1a2de4b
+- [x] 3.2 Build frontendu przechodzi: `cd frontend && npm run build` — 1a2de4b
 
 #### Manual
 
-- [ ] 3.3 Wypożyczenie projektora jako Anna kończy się sukcesem i statusem „Zajęty w tym terminie”
-- [ ] 3.4 Ten sam projektor i termin jako Jan pokazuje komunikat konfliktu z 409
-- [ ] 3.5 Zakres od dnia zwrotu Anny jest dostępny i wypożyczenie się udaje
-- [ ] 3.6 Etykiety pól dat mówią, że dzień zwrotu nie jest wliczony
+- [x] 3.3 Wypożyczenie projektora jako Anna kończy się sukcesem i statusem „Zajęty w tym terminie”
+- [x] 3.4 Ten sam projektor i termin jako Jan pokazuje komunikat konfliktu z 409
+- [x] 3.5 Zakres od dnia zwrotu Anny jest dostępny i wypożyczenie się udaje
+- [x] 3.6 Etykiety pól dat mówią, że dzień zwrotu nie jest wliczony

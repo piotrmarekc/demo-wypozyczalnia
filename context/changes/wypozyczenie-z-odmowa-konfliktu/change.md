@@ -1,7 +1,7 @@
 ---
 change_id: wypozyczenie-z-odmowa-konfliktu
 title: Wypozyczenie z odmowa konfliktu
-status: implementing
+status: implemented
 created: 2026-12-01
 updated: 2026-12-01
 archived_at: null
