@@ -149,7 +149,7 @@ export JAVA_HOME="/c/Program Files/Eclipse Adoptium/jdk-21.0.13.10002-hotspot"; 
 java -jar target/wypozyczalnia-0.0.1-SNAPSHOT.jar  # albo: ./mvnw spring-boot:run
 
 # terminal 2: frontend na :4200 z proxy /api -> :8080
-cd frontend && npm start                          # = ng serve, otwórz http://localhost:4200
+cd /c/Claude/demo-wypozyczalnia/frontend && npm start   # = ng serve, otwórz http://localhost:4200
 ```
 
 Sprawdzenie (daty: jutro i jutro+2):
@@ -200,6 +200,7 @@ docker compose down                               # -v kasuje też dane startowe
 - **Odpowiedzi na pytania skilla nie były wyświetlane.** Zakaz AskUserQuestion: agent nie pokazywał okienek, tylko podejmował decyzje według formatu pytań skilla. Pytania w tym logu są odtworzone z kontraktu skilla po fakcie; sformułowania na żywo będą trochę inne, decyzje powinny być te same.
 - **Pierwsza próba zapisu plików backendu nie powiodła się.** Jeden duży skrypt bash z wieloma heredocami padł na parsowaniu (`unexpected EOF`) i nic nie zapisał. Pliki zapisano osobno narzędziem Write.
 - **Pierwsze uszkodzenie we froncie było nieważne.** Zamiana warunku na `false` dała błąd kompilacji TS (`'error' is of type 'unknown'`), a nie czerwony test. Nie uznano tego za PASS i powtórzono z uszkodzeniem behawioralnym (stały komunikat zamiast `detail`).
+- **Przeglądarka sprawdziła kod sprzed poprawki F2.** Kroki w UI (Playwright) i zrzut ekranu pochodzą z `1a2de4b`; odświeżenie listy po 409 (F2, `91288c3`) potwierdza test komponentu z break-checkiem, nie przeglądarka. Krok 3 niezależnej weryfikacji sprawdza to ręcznie.
 - **Zrzut ekranu poza repo.** Playwright MCP może zapisywać tylko do `C:\Claude\PMC skills\.playwright-mcp`; plik skopiowano do `demo/screenshots/05-konflikt-409.png`.
 - **Procesy i baza po sprawdzeniu.** Zatrzymano tylko własne procesy po PID z `netstat` (backend 46428, ng serve 76972 z dzieckiem), bez hurtowego `taskkill java.exe`. Przed `docker compose down` usunięto wypożyczenia z testów (`DELETE FROM loan`); wolumen `pgdata` został z danymi startowymi.
 - **Odstępstwo od AGENTS.md trwa.** Reguła wymaga testu dwóch równoczesnych żądań przy zmianie logiki niezmiennika. Zgodnie z planem (etap 04, poprawka F1) test jest w etapie 06; roadmapa trzyma S-01 jako `in-progress`.
