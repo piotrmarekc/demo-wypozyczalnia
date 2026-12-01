@@ -1,0 +1,30 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>01-prd-reguly-biznesowe-duzy</title>
+<style>
+:root{--bg:#0d1117;--win:#161b22;--bar:#21262d;--fg:#e6edf3;--dim:#8b949e;--h:#79c0ff;--code:#ffa657;--str:#a5d6ff;--quote:#7ee787;--key:#d2a8ff;--kw:#ff7b72;--mark:rgba(187,128,9,.30)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);width:1600px;padding:12px;font-family:"Cascadia Mono","Cascadia Code",Consolas,"DejaVu Sans Mono",monospace;font-size:32px;line-height:1.32;color:var(--fg)}
+#shot{display:flex;flex-direction:column;gap:14px}
+.window{background:var(--win);border:1px solid #30363d;border-radius:12px;overflow:hidden}
+header{display:flex;align-items:center;gap:.6em;background:var(--bar);padding:.22em .6em;border-bottom:1px solid #30363d;font-size:.9em}
+.dots{white-space:nowrap}.dots i{display:inline-block;width:.55em;height:.55em;border-radius:50%;margin-right:.3em;background:#ff5f56}
+.dots i:nth-child(2){background:#ffbd2e}.dots i:nth-child(3){background:#27c93f}
+.file{font-weight:600;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{margin-left:auto;color:#0d1117;background:#7ee787;border-radius:6px;padding:0 .4em;font-weight:700;white-space:nowrap}
+.body{display:grid;grid-template-columns:auto 1fr;column-gap:.5em;padding:.25em .5em .3em .3em}
+.ln{color:#8b949e;text-align:right;user-select:none;font-size:.9em;line-height:1.467}
+.tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.gap{color:#8b949e;font-size:.6em;line-height:1.1}
+.mark{background:var(--mark)}
+.ln.mark{color:#e3b341}
+.h{color:var(--h);font-weight:700}.dim{color:var(--dim)}.code{color:var(--code)}.str{color:var(--str)}
+.quote{color:var(--quote)}.key{color:var(--key)}b{color:#fff}
+.kw{color:var(--kw);font-weight:600}.type{color:var(--key)}.cmt{color:#8b949e;font-style:italic}
+</style></head><body><div id="shot">
+<section class="window">
+  <header><span class="dots"><i></i><i></i><i></i></span><span class="file">context/foundation/prd.md</span><span class="tag">01-prd</span></header>
+  <div class="body"><div class="ln">115</div><div class="tx"><span class="h">## Business Logic</span></div>
+<div class="ln mark">117</div><div class="tx mark">Ten sam egzemplarz sprzętu nie może mieć dwóch aktywnych wypożyczeń o nakładających się terminach, gdzie terminy są zakresami półotwartymi [od, do).</div>
+<div class="ln gap">⋮</div><div class="tx gap"></div>
+<div class="ln">119</div><div class="tx">… Wypożyczenie kończące się 10.12 i wypożyczenie zaczynające się 10.12 nie kolidują. Konflikt kończy się odmową z czytelnym komunikatem (HTTP 409 Conflict); reguła musi trzymać także wtedy, gdy dwa żądania przychodzą równocześnie. Wypożyczenie zwrócone przestaje być aktywne i nie blokuje terminu. …</div></div>
+</section>
+</div></body></html>
