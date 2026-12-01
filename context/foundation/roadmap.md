@@ -41,7 +41,7 @@ Biuro ~150 osób prowadzi wypożyczenia laptopów, projektorów i kamer w Excelu
 
 | ID   | Change ID                         | Outcome (user can …)                                                                                     | Prerequisites | PRD refs                                 | Status   |
 | ---- | --------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------- | ---------------------------------------- | -------- |
-| S-01 | wypozyczenie-z-odmowa-konfliktu   | pracownik widzi listę sprzętu i wypożycza egzemplarz na termin; konflikt → odmowa 409 widoczna w UI     | —             | US-01, FR-001, FR-002, FR-003, FR-008     | ready    |
+| S-01 | wypozyczenie-z-odmowa-konfliktu   | pracownik widzi listę sprzętu i wypożycza egzemplarz na termin; konflikt → odmowa 409 widoczna w UI     | —             | US-01, FR-001, FR-002, FR-003, FR-008     | planning |
 | S-02 | zwrot-sprzetu                     | pracownik zwraca swoje wypożyczenie, administrator zwraca dowolne; egzemplarz znów jest dostępny        | S-01          | US-03, FR-004, FR-005                     | proposed |
 | S-03 | przeterminowane-dla-admina        | administrator widzi listę przeterminowanych wypożyczeń i domyka je zwrotem                              | S-01, S-02    | US-02, FR-007                             | proposed |
 | S-04 | dodawanie-sprzetu                 | administrator dodaje sprzęt, który od razu pojawia się na liście dla pracowników                         | S-01          | FR-006                                    | proposed |
@@ -80,12 +80,12 @@ Brak foundations w tym kamieniu milowym. Cel `quality` każe sekwencjonować je 
 - **PRD refs:** US-01, FR-001, FR-002, FR-003, FR-008
 - **Prerequisites:** —
 - **Parallel with:** —
-- **Blockers:** —
+- **Blockers:** — (warunek zamknięcia, nie startu: S-01 nie przechodzi w `done`, dopóki test dwóch równoczesnych żądań i e2e z etapu jakości nie przejdą; zob. `context/changes/wypozyczenie-z-odmowa-konfliktu/change.md`)
 - **Unknowns:**
   - Skąd pochodzi startowa lista sprzętu i użytkowników, skoro dodawanie sprzętu (S-04) przychodzi później? — Owner: team. Block: no.
   - Czy „dostępność” na liście dotyczy dnia dzisiejszego, czy zakresu dat wybranego przez pracownika? — Owner: product owner. Block: no.
 - **Risk:** Reguła #1 musi trzymać na poziomie danych także przy dwóch równoczesnych żądaniach — sprawdzenie w logice aplikacji nie wystarczy, więc wycinek obejmuje test współbieżności; dlatego idzie pierwszy.
-- **Status:** ready
+- **Status:** planning
 
 ### S-02: Zwrot sprzętu
 
